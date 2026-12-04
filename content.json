@@ -1,0 +1,517 @@
+{
+ "meta": {
+  "title": "Kasih dan Setia",
+  "label": "Sebuah Memoar Iman Keluarga",
+  "subtitle": "Metanoia, Ketika Aku Menjadi Sembuh",
+  "author": "Joko Wibowo",
+  "epigraph": "Iman yang menyelamatkan sejatinya bukan untuk diri sendiri, tapi juga untuk banyak orang.",
+  "description": "Perjalanan dua anak yang berjuang melawan gagal ginjal stadium akhir — dan bagaimana kasih Allah yang tak berkesudahan menopang keluarga ini melewati lembah yang gelap menuju terang pemulihan.",
+  "website": "https://kasihdansetia.my.canva.site/"
+ },
+ "intro": {
+  "title": "Metanoia",
+  "text": "*Metanoia* — sebuah kata Yunani yang berarti \"perubahan pikiran secara menyeluruh, pertobatan hati yang sejati.\" Inilah yang terjadi di tengah-tengah badai yang tidak pernah terbayangkan. Bukan sekadar bertahan hidup — tetapi diperbaharui."
+ },
+ "chapters": [
+  {
+   "id": "pengantar",
+   "number": "Pengantar",
+   "title": "Sebelum *Semua Ini*",
+   "summary": "Kisah yang lahir bukan dari keinginan, melainkan dari perjalanan",
+   "tagline": "Kisah yang lahir bukan dari keinginan, melainkan dari perjalanan.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ada kisah-kisah yang tidak pernah kita rencanakan untuk diceritakan. Kisah yang lahir bukan dari keinginan, melainkan dari perjalanan — dari malam-malam panjang di lorong rumah sakit, dari genggaman tangan yang erat di ruang tunggu IGD, dari doa-doa yang terucap di antara tangis yang tak tertahan."
+    },
+    {
+     "type": "p",
+     "text": "Ini adalah kisah keluarga kami. Tentang **Lala** dan **Jojo** — dua anak kami yang berjuang dengan seluruh kekuatan kecil mereka. Tentang iman yang diuji, diperdalam, dan pada akhirnya dimurnikan. Tentang kasih yang nyata, dan setia yang tidak pernah habis."
+    },
+    {
+     "type": "p",
+     "text": "Kami menuliskan ini bukan karena kami adalah keluarga yang luar biasa. Kami hanyalah keluarga biasa yang menghadapi hal-hal yang luar biasa berat — dan menemukan bahwa di dalamnya, ada tangan Tuhan yang tidak pernah melepaskan."
+    }
+   ]
+  },
+  {
+   "id": "bab1",
+   "number": "Bab Pertama",
+   "title": "*Awal*",
+   "summary": "Des 2019 — ketika segalanya dimulai dari RS yang kebanjiran",
+   "tagline": "Des 2019 — perjalanan yang dimulai tanpa peringatan, dari rumah sakit yang kebanjiran.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Perjalanan ini bermula dari sesuatu yang tampak biasa — Lala yang tidak kunjung sehat, tubuhnya sedikit bengkak. Dokter sudah mencurigai ginjal, namun kami belum tahu betapa jauh perjalanan yang akan kami tempuh. Tidak ada tanda-tanda yang cukup jelas untuk membuat kami bersiap."
+    },
+    {
+     "type": "heading",
+     "text": "Akhir Desember 2019"
+    },
+    {
+     "type": "p",
+     "text": "Pagi hari di Galilea, bis rombongan ziarah baru saja terparkir saat kabar mengejutkan dari keluarga di Bekasi kami terima: Lala mengalami kejang sepulang sekolah. Lala, Sisi, dan Jojo sangat sehat saat kami akan pergi berziarah — jelas berita itu membuat kami kaget dan cemas."
+    },
+    {
+     "type": "p",
+     "text": "Keluarga di tanah air meminta kami untuk tetap tenang dan melanjutkan perjalanan ziarah kami di tanah suci. Mereka meyakinkan kami bahwa Lala sudah kembali sadar dan kondisinya stabil setelah mendapat perawatan di IGD. Sebagai orang tua, kami sangat khawatir dengan kondisi Lala; jarak kami yang sangat jauh membuat kegelisahan semakin bertambah. Sejak saat itu, kami menambahkan doa khusus dalam perjalanan ziarah kami, memohon agar Lala diberikan kesehatan."
+    },
+    {
+     "type": "p",
+     "text": "Beberapa hari setelah kembali ke Indonesia, kami membawa Lala ke rumah sakit untuk memeriksakan kondisinya dan mengetahui penyebab kejang sebelumnya. Baru saja kami melaju menuju rumah sakit, di dalam mobil Lala mengalami kejang untuk kedua kalinya. Tak lagi menuju poli dokter anak, kami langsung membawa Lala ke IGD RS Mitra Bekasi untuk segera mendapatkan tindakan medis."
+    },
+    {
+     "type": "p",
+     "text": "Pemeriksaan demi pemeriksaan dilakukan, sampai dengan kesimpulan bahwa Lala mengalami **ginjal bocor**. Kami kemudian dirujuk ke dokter spesialis ginjal anak di RS Hermina Bekasi."
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "27 Desember 2019",
+       "title": "Lala dirawat di RS Mitra Keluarga Barat",
+       "text": "Dokter curiga ginjal karena tubuh Lala bengkak. Pemeriksaan awal dimulai."
+      },
+      {
+       "label": "1 Januari 2020",
+       "title": "RS Mitra Barat kebanjiran — evakuasi dengan tronton",
+       "text": "Lala dievakuasi ke RS Mitra Keluarga Timur. Momen tak terduga di hari pertama tahun baru. Dirawat hingga 5 Januari."
+      },
+      {
+       "label": "Awal Januari 2020",
+       "title": "Dirujuk ke dr. Sudung Pardede, SpA",
+       "text": "Di Hermina Barat dinyatakan CKD final stage — dirujuk ke RSCM untuk hemodialisis."
+      },
+      {
+       "label": "10 Februari 2020",
+       "title": "Second opinion ke Kuala Lumpur",
+       "text": "Subang Jaya Hospital, bersama dr. Indon Lajin. Diagnosa sama — CKD end stage."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bab2",
+   "number": "Bab Kedua",
+   "title": "*Vonis*",
+   "summary": "Ketika langit terasa runtuh — diagnosis CKD end stage Lala",
+   "tagline": "\"Kami berdua seperti baru saja melihat sebuah kilatan petir yang amat silau hingga membuat seluruh tubuh kami kaku.\"",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Aku duduk di luar ruang praktek dokter sambil mencoba menenangkan diri. Wajah istriku juga terlihat sama pucatnya denganku — kami berdua seperti baru saja melihat sebuah kilatan petir yang amat silau hingga membuat seluruh tubuh kami kaku."
+    },
+    {
+     "type": "p",
+     "text": "**Hemodialisis dan transplantasi ginjal.** Dua istilah yang membuatku gemetar membayangkan semua hal itu harus dijalani oleh Lala — yang baru saja kelas dua SD."
+    },
+    {
+     "type": "p",
+     "text": "Serangkaian pemeriksaan membuat dokter menyimpulkan Lala menderita **Chronic Kidney Disease (CKD) end stage**. Penyakit ini menyebabkan pertumbuhan Lala melambat — ia tampak seperti anak 5 tahun di usianya yang sudah 8 tahun, selalu tidak bisa tidur nyenyak."
+    },
+    {
+     "type": "quote",
+     "text": "Banyak potongan perilaku Lala yang kuabaikan; sulit tidur, mudah lelah, mual dan susah makan, bau mulut karena kandungan ureum. Oh Tuhan... semua ini salahku.",
+     "cite": ""
+    },
+    {
+     "type": "p",
+     "text": "Masih terduduk di bangku yang sama, aku masih berharap ini adalah kesalahan — semua hanyalah mimpi buruk. **Hati kami kacau.** Dan dalam kegelisahan itu, pikiran-pikiran itu berputar tak henti: *Apakah ini kesalahanku? Apakah Tuhan sedang menghukumku?*"
+    },
+    {
+     "type": "scripture",
+     "text": "\"Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.\"",
+     "cite": "Yeremia 29:11"
+    }
+   ]
+  },
+  {
+   "id": "bab3",
+   "number": "Bab Ketiga",
+   "title": "*Intubasi Lala*",
+   "summary": "Saturasi 70% — malam yang tidak akan pernah terlupakan",
+   "tagline": "Saturasi 70% — malam yang terasa sangat panjang, dalam belas kasih Tuhan.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Malam itu Lala dilarikan ke IGD dalam keadaan tak sadarkan diri. Paru-parunya terendam cairan. Saturasi oksigen menurun drastis ke angka **70%**. Dokter langsung meminta persetujuan untuk melakukan intubasi."
+    },
+    {
+     "type": "p",
+     "text": "Dari balik tirai pembatas yang tak sengaja tersingkap, aku dan istriku melihat potongan peristiwa yang tak pernah terbayangkan sebelumnya. Ku eratkan genggaman tangan istriku, sembari menguatkan hati melihat Lala yang mengerang saat selang intubasi dimasukkan ke tenggorokan."
+    },
+    {
+     "type": "quote",
+     "text": "\"Lala harus segera transplant, kasihan dia sangat menderita\" — sepenggal kalimat yang terucap dari bibir istriku yang bergetar, sambil terus melihat Lala yang masih mendapatkan perawatan.",
+     "cite": ""
+    },
+    {
+     "type": "p",
+     "text": "Malam yang terasa sangat panjang. Bunyi alat medis saling bersahutan di ruang yang penuh sesak. Sungguh tidak terbayangkan — namun justru di sinilah kami merasakan belas kasih Tuhan yang nyata. Kondisi Lala mulai stabil. Lala dipindahkan ke PICU — kondisinya berangsur pulih."
+    },
+    {
+     "type": "scripture",
+     "text": "\"Ia memberi kekuatan kepada yang lelah dan menambah semangat kepada yang tiada berdaya.\"",
+     "cite": "Yesaya 40:29"
+    }
+   ]
+  },
+  {
+   "id": "bab4",
+   "number": "Bab Keempat",
+   "title": "Rutinitas Baru — *Iman yang Bergejolak*",
+   "summary": "Hidup dengan hemodialisis — iman yang diuji di tengah pandemi",
+   "tagline": "April 2020 — pandemi melanda, HD dimulai, dan hidup kami berubah selamanya.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "April datang membawa cobaan ganda — Covid melanda, dan Lala kembali kejang. Setelah perjalanan darurat ke beberapa rumah sakit, Lala tiba di IGD RSCM dengan Hb 3,6. Malam itu kami harus mengambil darah di bank darah jam 01.00 pagi."
+    },
+    {
+     "type": "p",
+     "text": "Pagi harinya, Suster Yety dan dr. Eka datang — mereka menginfokan Lala harus segera HD. CDL dipasang. Ureum 200, kreatinin 18. *23 April 2020* — Lala menjalani hemodialisis pertamanya. Sebuah tanggal yang tidak akan pernah kami lupakan."
+    },
+    {
+     "type": "quote",
+     "text": "Di tengah semua itu, kami belajar satu hal yang tidak ada dalam buku manapun: bahwa kekuatan seorang anak terkadang jauh melampaui kekuatan orang tuanya.",
+     "cite": ""
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "23 April 2020",
+       "title": "Hemodialisis Pertama Lala",
+       "text": "CDL terpasang. Ureum 200, kreatinin 18. HD seminggu 2 kali menjadi jadwal tetap."
+      },
+      {
+       "label": "Kejadian I",
+       "title": "Lala kejang saat HD",
+       "text": "Dirawat IGD 3 hari."
+      },
+      {
+       "label": "Kejadian II",
+       "title": "Kejang setelah nasi kuning buatan Uti",
+       "text": "Saturasi turun 70%. Diputuskan pindah ke CAPD."
+      },
+      {
+       "label": "Hiburan Kecil",
+       "title": "Nyanyi bersama, diunggah ke YouTube",
+       "text": "Momen kecil yang menjadi obat hati keluarga."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bab5",
+   "number": "Bab Kelima",
+   "title": "Jojo *Pelipur Lara*",
+   "summary": "Adik yang menjadi semangat — ternyata juga berjuang",
+   "tagline": "Adik yang menjadi semangat keluarga — ternyata juga menyimpan pergumulannya sendiri.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Jojo — si adik yang menjadi pelipur lara, yang merayakan ulang tahunnya pada 11 Oktober 2021 di tengah segala kekhawatiran kami — ternyata menyimpan pergumulannya sendiri yang tidak kalah berat."
+    },
+    {
+     "type": "p",
+     "text": "Di tengah persiapan transplant Lala, kami memeriksakan Jojo juga. Apa yang kami temukan menghantam kami untuk kedua kalinya: *Jojo pun memiliki masalah ginjal.*"
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "2021",
+       "title": "Jojo ikut diperiksa",
+       "text": "Dalam proses mempersiapkan transplant Lala, dokter menyarankan Jojo diperiksa juga. Hasilnya mengejutkan."
+      },
+      {
+       "label": "6 April 2021",
+       "title": "Jojo biopsi di RSCM Kencana",
+       "text": "Untuk memastikan kondisi ginjal Jojo secara lebih detail."
+      },
+      {
+       "label": "Pasca biopsi",
+       "title": "Kemungkinan Jojo masuk HD",
+       "text": "Kami harus bersiap — Jojo mungkin akan HD di usia yang sangat belia. Opa jatuh sakit mendengar ini."
+      },
+      {
+       "label": "11 Oktober 2021",
+       "title": "Ulang tahun Jojo",
+       "text": "Dirayakan penuh syukur dan doa — di antara semua yang sedang kami hadapi."
+      },
+      {
+       "label": "24 Desember 2021",
+       "title": "Jojo menjalani stemcell",
+       "text": "Harapan baru. 2 bulan pertama menunjukkan perbaikan yang menggembirakan."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bab6",
+   "number": "Bab Keenam",
+   "title": "Dukungan yang *Tak Pernah Berhenti*",
+   "summary": "Transplantasi Lala — tangan-tangan kasih yang datang",
+   "tagline": "Menjelang transplantasi Lala — tangan-tangan kasih datang dari segala arah.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Menjelang transplantasi, kami tidak berjalan sendirian. Tangan-tangan kasih datang dari segala arah — teman-teman yang berdoa via Zoom, para romo yang hadir, komunitas yang menopang tanpa diminta. Kasih Allah mengalir melalui tangan-tangan manusia yang mau menjadi salurannya."
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "15 Oktober 2021",
+       "title": "Sakramen Perminyakan Lala di St. Klara",
+       "text": ""
+      },
+      {
+       "label": "25 Oktober 2021",
+       "title": "Doa bersama di rumah sebelum karantina",
+       "text": ""
+      },
+      {
+       "label": "26 Oktober pagi",
+       "title": "Saturasi Lala turun — berangkat ke RSCM dengan oksigen",
+       "text": ""
+      },
+      {
+       "label": "26 Oktober 2021",
+       "title": "Lala masuk karantina RSCM",
+       "text": ""
+      },
+      {
+       "label": "2 November 2021",
+       "title": "✦ Lala Transplant Ginjal",
+       "text": ""
+      }
+     ]
+    },
+    {
+     "type": "quote",
+     "text": "Ada satu momen yang tidak akan pernah kulupakan: ketika dokter berkata \"ginjalnya berfungsi\", dan aku melihat senyum istriku — senyum yang sudah lama sekali tidak kulihat sebersih itu.",
+     "cite": ""
+    },
+    {
+     "type": "scripture",
+     "text": "\"Orang yang menabur dengan mencucurkan air mata, akan menuai dengan bersorak-sorai.\"",
+     "cite": "Mazmur 126:5"
+    }
+   ]
+  },
+  {
+   "id": "bab7",
+   "number": "Bab Ketujuh",
+   "title": "*Titik Terendah*",
+   "summary": "Jojo masuk HD — dua anak, satu hati orang tua yang terbagi",
+   "tagline": "Maret 2022 — Jojo masuk HD. Dua anak, dua rumah sakit, satu hati orang tua yang terbagi.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maret datang membawa kemunduran. Kondisi Jojo mulai menurun — badan lemas, napas mulai berat, mata terlihat kadang tidak sinkron. Harapan dari stemcell perlahan memudar. Kami kembali ke titik yang paling kami takutkan."
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "Akhir Maret 2022",
+       "title": "Jojo masuk IGD RSCM Kencana",
+       "text": "Diputuskan harus segera HD. Keputusan yang berat namun tidak ada pilihan lain."
+      },
+      {
+       "label": "1 April 2022",
+       "title": "Jojo pasang CDL — HD pertama dimulai",
+       "text": "Bersamaan, Lala masuk untuk terapi IVIG di Gedung A RSCM. Dua anak, satu hari yang sama."
+      },
+      {
+       "label": "Pasca CDL",
+       "title": "Jojo dirawat karena infeksi CDL",
+       "text": "Tiba-tiba kejang, tensi tinggi, ditemukan kondisi MIS-C yang memerlukan penanganan serius."
+      },
+      {
+       "label": "Bersamaan",
+       "title": "Lala terkena Demam Berdarah",
+       "text": "Dirawat di IGD isolasi. Di titik paling berat — namun tidak sendirian."
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Di titik ini, dua anak kami berada di kondisi kritis berbeda, di ruang berbeda. Namun justru di sinilah kami melihat kehadiran Tuhan paling nyata — melalui setiap orang yang datang membantu tanpa diminta."
+    },
+    {
+     "type": "scripture",
+     "text": "\"Janganlah takut, sebab Aku menyertai engkau, janganlah bimbang, sebab Aku ini Allahmu; Aku akan meneguhkan, bahkan akan menolong engkau.\"",
+     "cite": "Yesaya 41:10"
+    }
+   ]
+  },
+  {
+   "id": "bab8",
+   "number": "Bab Kedelapan",
+   "title": "Kadang Kita *Lupa*",
+   "summary": "Di antara duka, ada sukacita yang tetap hadir",
+   "tagline": "2023 — di antara duka, sukacita tetap hadir. Dua realita yang berjalan berdampingan.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Di antara segala pergumulan, ada momen-momen yang mengingatkan kami bahwa kehidupan terus berjalan dengan segala keindahannya yang sederhana. Bahwa sukacita tidak menunggu duka selesai — ia hadir berdampingan, mengalir di celah-celah kesedihan seperti cahaya yang menerobos jendela."
+    },
+    {
+     "type": "p",
+     "text": "*30 April 2023* — Kakak Sisi meraih juara OSN IPA tingkat Kota Jakarta Timur dan melaju ke tingkat provinsi. Kebanggaan mengalir deras. Ada sukacita yang nyata dan tidak dapat disembunyikan."
+    },
+    {
+     "type": "p",
+     "text": "Namun November kembali membawa kekhawatiran. Kondisi Jojo menurun — hampir setiap malam ia membutuhkan oksigen karena saturasi yang terus merosot. Tabung oksigen menjadi teman setia malam kami. Kami tahu ini akan ada ujungnya, dan kami terus berdoa."
+    }
+   ]
+  },
+  {
+   "id": "bab9",
+   "number": "Bab Kesembilan",
+   "title": "*Jojo Intubasi*",
+   "summary": "30 Des 2023 — hari biasa yang berubah darurat",
+   "tagline": "\"Hari yang seharusnya menjadi jadwal pemeriksaan darah rutin, berubah menjadi keadaan darurat.\"",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pagi itu kami sudah berbagi tugas. Aku pergi ke toko seperti biasa. Istriku mengantar Jojo untuk cek darah rutin ke RSCM, ditemani Lala yang kebetulan libur sekolah. Semua sepertinya akan berjalan seperti yang sudah direncanakan."
+    },
+    {
+     "type": "p",
+     "text": "Namun menjelang siang, istriku dengan panik menggambarkan kondisinya melalui telepon."
+    },
+    {
+     "type": "separator"
+    },
+    {
+     "type": "inset",
+     "text": "Jojo yang tertidur selama perjalanan mendadak terbangun dari bangku belakang mobil. Ia mengeluh dadanya sesak. Wajahnya pucat dan kesulitan bernapas. Ia berteriak-teriak panik dan gelagapan seperti orang yang sedang tenggelam. Tubuhnya lunglai kebiruan karena kekurangan oksigen. Lala berteriak histeris: **\"Jojo jangan pergi!\"**"
+    },
+    {
+     "type": "p",
+     "text": "Perjalanan tinggal beberapa kilometer menuju RSCM, namun proyek LRT menyebabkan perjalanan tersendat. Istriku membuka kaca jendela, berteriak meminta bantuan. Beberapa pengendara motor membantu membuka jalan — akhirnya mobil sampai di depan IGD."
+    },
+    {
+     "type": "quote",
+     "text": "Dengan amat sigap seorang satpam membuka pintu mobil dan menggotong tubuh Jojo menuju ruang resusitasi. Istriku pasrah: \"mungkin ini adalah saatnya\", pikirnya.",
+     "cite": ""
+    },
+    {
+     "type": "p",
+     "text": "Proses intubasi dilakukan. Selang ventilator terpasang. Istriku menggenggam tangan Jojo sambil terus memanggil namanya. Aku berusaha menguatkan istriku — menghadapi peristiwa yang dulu pernah kami alami bersama Lala."
+    },
+    {
+     "type": "p",
+     "text": "Beberapa teman datang memberikan support. Romo berkenan hadir dan memberikan *sakramen perminyakan* sesaat sebelum Jojo dipindahkan ke PICU."
+    },
+    {
+     "type": "scripture",
+     "text": "\"Janganlah takut, sebab Aku menyertai engkau, janganlah bimbang, sebab Aku ini Allahmu; Aku akan meneguhkan, bahkan akan menolong engkau.\"",
+     "cite": "Yesaya 41:10"
+    }
+   ]
+  },
+  {
+   "id": "bab10",
+   "number": "Bab Kesepuluh",
+   "title": "Transplantasi Kedua: *Ketika Jojo Menerima Karunia*",
+   "summary": "26 Maret 2024 — Jojo menerima karunia kehidupan baru",
+   "tagline": "26 Maret 2024 — setelah semua penantian, semua doa, semua air mata.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Transplantasi ginjal bukan sekadar operasi. Ini adalah sebuah karunia — seseorang menyerahkan sebagian dari dirinya agar yang lain bisa hidup. Dan ketika itu akhirnya tiba — rasanya seperti menghirup udara untuk pertama kali setelah tenggelam begitu lama."
+    },
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "10 Januari 2024",
+       "title": "Jojo masih dirawat di PICU",
+       "text": ""
+      },
+      {
+       "label": "30 Januari 2024",
+       "title": "Misa Syukur — Jojo pulang, persiapan transplant, ultah Mami, pemberkatan rumah",
+       "text": ""
+      },
+      {
+       "label": "19 Maret 2024",
+       "title": "Sakramen Perminyakan Papi & Jojo oleh Romo Dipta",
+       "text": ""
+      },
+      {
+       "label": "26 Maret 2024",
+       "title": "✦ Jojo Transplant Ginjal",
+       "text": ""
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Dan pada akhirnya, **kedua anak kami — Lala dan Jojo — berhasil menjalani transplantasi ginjal.** Bukan kebetulan. Bukan keberuntungan. Ini adalah pemeliharaan Allah yang bekerja melalui tangan dokter, perawat, keluarga, dan sahabat yang mengasihi mereka."
+    },
+    {
+     "type": "scripture",
+     "text": "\"Orang yang menabur dengan mencucurkan air mata, akan menuai dengan bersorak-sorai.\"",
+     "cite": "Mazmur 126:5"
+    }
+   ]
+  },
+  {
+   "id": "penutup",
+   "number": "Penutup",
+   "title": "Kasih yang *Tak Berkesudahan*",
+   "summary": "Metanoia: pertobatan hati yang lahir di tengah badai",
+   "tagline": "Metanoia — pertobatan hati yang sejati lahir di tengah-tengah badai.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ada sebuah kata Yunani yang menangkap dengan sempurna apa yang terjadi pada diri kami: ***Metanoia***. Secara harfiah berarti \"perubahan pikiran\" — namun maknanya jauh lebih dalam. Ini adalah transformasi hati yang terjadi ketika kita berjumpa dengan realita yang lebih besar dari diri kita."
+    },
+    {
+     "type": "p",
+     "text": "Sebelum semua ini, aku mengira aku cukup mengenal Allah. Tapi perjalanan ini mengajarkan bahwa mengenal Allah secara intelektual sangat berbeda dengan bersandar pada-Nya secara total — ketika tidak ada pilihan lain selain percaya."
+    },
+    {
+     "type": "quote",
+     "text": "Di kamar-kamar rumah sakit itulah aku benar-benar belajar berdoa. Bukan doa yang indah dan terformulasi, tapi doa yang lahir dari perut — menjerit dari kedalaman yang tak bisa dijelaskan dengan kata-kata.",
+     "cite": ""
+    },
+    {
+     "type": "inset",
+     "text": "Kepada semua yang pernah menemani kami — yang pernah duduk di ruang tunggu ICU, yang pernah membawakan makanan, yang pernah mengirimkan pesan singkat di tengah malam, yang pernah mendoakan nama Lala dan Jojo — *terima kasih*. Kasih kalian adalah cerminan kasih-Nya."
+    },
+    {
+     "type": "quote",
+     "text": "Kamu tidak sendirian. Allah tidak melupakanmu. Kasih-Nya tidak berkesudahan, dan setia-Nya baru setiap pagi.",
+     "cite": "Ratapan 3:22-23"
+    },
+    {
+     "type": "scripture",
+     "text": "\"Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!\"",
+     "cite": "Ratapan 3:22-23"
+    },
+    {
+     "type": "video",
+     "label": "Kunjungi Website",
+     "title": "Metanoia — Kisah Lengkap Online",
+     "desc": "Saksikan seluruh kisah Kasih dan Setia.",
+     "url": "https://kasihdansetia.my.canva.site/"
+    }
+   ]
+  }
+ ],
+ "closing": {
+  "verse": "\"Tak berkesudahan kasih setia TUHAN, tak habis-habisnya rahmat-Nya, selalu baru tiap pagi; besar kesetiaan-Mu!\"",
+  "cite": "Ratapan 3:22-23"
+ }
+}
