@@ -8,7 +8,14 @@
 <meta name="theme-color" content="#F3DCC8" id="metaTheme">
 <meta property="og:title" content="Kasih dan Setia">
 <meta property="og:description" content="Iman yang menyelamatkan sejatinya bukan untuk diri sendiri, tapi juga untuk banyak orang.">
-<meta property="og:type" content="book">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kasihdansetia.my.id/">
+<meta property="og:url" content="https://kasihdansetia.my.id/">
+<meta property="og:image" content="https://kasihdansetia.my.id/icons/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=JSON.parse(localStorage.getItem('ks_theme')||'"krem"');if(t==='dark')t='cokelat';if(t==='light')t='krem';document.documentElement.dataset.theme=/^(krem|cokelat|auto)$/.test(t)?t:'krem';}catch(e){document.documentElement.dataset.theme='krem';}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -20,7 +27,7 @@
 <style>
 :root{
   --bg:#FAF5EE; --bg-soft:#F4EADF; --card:#FFFCF8; --line:#E8DACB;
-  --ink:#3D2F28; --ink-soft:#5E4D43; --muted:#8A7668;
+  --ink:#3D2F28; --ink-soft:#5E4D43; --muted:#6F5C4F;
   --accent:#C08A6B; --accent-deep:#8E5B40; --gold:#A88B5E; --peach:#F6E3D5;
   --mat:#F3EADF; --paper:#FFFDF9; --frame-line:#E3D3C1; --frame-inner:rgba(110,70,45,.14); --frame-shadow:0 22px 44px -26px rgba(110,70,45,.55),0 2px 6px -2px rgba(110,70,45,.12);
   --cover-a:#F3DCC8; --cover-b:#F8EBDD; --title:#3D2F28; --glow:rgba(232,160,115,.38); --on-pri:#FFF8F1;
@@ -294,7 +301,8 @@ footer{margin-top:96px;padding:64px 24px calc(48px + env(safe-area-inset-bottom)
   </button>
 </header>
 
-<div id="app"></div>
+<main id="app"></main>
+<noscript><div style="max-width:36rem;margin:20vh auto;padding:24px;text-align:center;font-family:Georgia,serif;color:#3D2F28"><h1 style="font-weight:600">Kasih dan Setia</h1><p>Halaman ini memerlukan JavaScript untuk menampilkan isi buku. Aktifkan JavaScript di browser Anda lalu muat ulang halaman.</p></div></noscript>
 
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheetToc" aria-label="Daftar isi" aria-hidden="true">
@@ -353,7 +361,7 @@ const imgUrl = u => { const m=String(u||'').match(DRIVE_RE); return m ? `https:/
 const FRAMES = ['bingkai','polaroid','penuh'];
 const frameOf = b => FRAMES.includes(b.frame) ? b.frame : 'bingkai';
 const ICON_PLAY = '<span class="v-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>';
-const zimg = (u,cap,extra='') => `<img src="${esc(u)}" alt="${esc(String(cap||'Foto keluarga').replace(/\*/g,''))}" loading="lazy" data-zoom data-cap="${esc(cap||'')}" ${extra}>`;
+const zimg = (u,cap,extra='') => `<img src="${esc(u)}" alt="${esc(String(cap||'Foto keluarga').replace(/\*/g,''))}" loading="lazy" decoding="async" data-zoom data-cap="${esc(cap||'')}" ${extra}>`;
 const ytId = u => { const m = String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/); return m ? m[1] : ''; };
 const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];
 const badges = ch => { let n=0; return ch.map(c => /^bab\b/i.test(c.number||'') ? (ROMAN[n++]||n) : '✦'); };
@@ -371,7 +379,7 @@ function renderBlock(b, ci, bi, firstP){
     case 'quote': return `<blockquote class="quote"><p>${md(b.text)}</p>${b.cite?`<cite>— ${esc(b.cite)}</cite>`:''}</blockquote>`;
     case 'scripture': return `<figure class="scripture"><p>${md(b.text)}</p>${b.cite?`<cite>${esc(b.cite)}</cite>`:''}</figure>`;
     case 'inset': return `<div class="inset">${md(b.text)}</div>`;
-    case 'note': return `<aside class="note"><b>Catatan</b>${md(b.text)}</aside>`;
+    case 'note': return `<div class="note" role="note"><b>Catatan</b>${md(b.text)}</div>`;
     case 'timeline': return `<ol class="timeline">${(b.items||[]).map(it=>`<li><div class="tl-label">${esc(it.label)}</div><div class="tl-title">${esc(it.title)}</div>${it.text?`<div class="tl-text">${md(it.text)}</div>`:''}</li>`).join('')}</ol>`;
     case 'photo': {
       const u = imgUrl(b.url); if(!u) return '';
@@ -527,11 +535,12 @@ addEventListener('scroll', ()=>{
 },{passive:true});
 
 /* sheets */
-function openSheet(id){ closeSheets(); $(id).classList.add('open'); $(id).setAttribute('aria-hidden','false'); $('#scrim').classList.add('open'); }
-function closeSheets(){ document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('open');s.setAttribute('aria-hidden','true');}); $('#scrim').classList.remove('open'); }
+let sheetRet=null;
+function openSheet(id){ sheetRet=document.activeElement; closeSheets(true); $(id).classList.add('open'); $(id).setAttribute('aria-hidden','false'); $('#scrim').classList.add('open'); setTimeout(()=>$(id).querySelector('a,button')?.focus(),60); }
+function closeSheets(keep){ const was=document.querySelector('.sheet.open'); document.querySelectorAll('.sheet').forEach(s=>{s.classList.remove('open');s.setAttribute('aria-hidden','true');}); $('#scrim').classList.remove('open'); if(was && !keep) sheetRet?.focus?.({preventScroll:true}); }
 $('#btnToc').onclick = ()=>openSheet('#sheetToc');
 $('#btnSet').onclick = ()=>openSheet('#sheetSet');
-$('#scrim').onclick = closeSheets;
+$('#scrim').onclick = ()=>closeSheets();
 addEventListener('keydown', e=>{
   if($('#lightbox').classList.contains('open')){ if(e.key==='ArrowRight') lbGo(1); else if(e.key==='ArrowLeft') lbGo(-1); else if(e.key==='Escape') lbClose(); return; }
   if(e.key==='Escape') closeSheets(); });
@@ -539,8 +548,9 @@ addEventListener('keydown', e=>{
 let lbList=[], lbI=0, lbX=null;
 function lbShow(){ const z=lbList[lbI], lb=$('#lightbox'); lb.querySelector('img').src=z.currentSrc||z.src; lb.querySelector('img').alt=z.alt; lb.querySelector('figcaption').innerHTML=z.dataset.cap?md(z.dataset.cap):'';
   const many=lbList.length>1; lb.querySelector('.lb-prev').hidden=!many; lb.querySelector('.lb-next').hidden=!many; lb.querySelector('.lb-count').textContent=many?`${lbI+1} / ${lbList.length}`:''; }
-function lbOpen(z){ lbList=[...document.querySelectorAll('#app [data-zoom]')]; lbI=Math.max(0,lbList.indexOf(z)); lbShow(); $('#lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
-function lbClose(){ $('#lightbox').classList.remove('open'); document.body.style.overflow=''; }
+let lbRet=null;
+function lbOpen(z){ lbRet=document.activeElement; lbList=[...document.querySelectorAll('#app [data-zoom]')]; lbI=Math.max(0,lbList.indexOf(z)); lbShow(); $('#lightbox').classList.add('open'); document.body.style.overflow='hidden'; $('#app').inert=true; $('#lightbox .lb-x').focus(); }
+function lbClose(){ $('#lightbox').classList.remove('open'); document.body.style.overflow=''; $('#app').inert=false; lbRet?.focus?.({preventScroll:true}); }
 function lbGo(d){ if(lbList.length<2) return; lbI=(lbI+d+lbList.length)%lbList.length; lbShow(); }
 $('#lightbox').addEventListener('pointerdown', e=>{ lbX=e.clientX; });
 $('#lightbox').addEventListener('pointerup', e=>{ if(lbX!==null && Math.abs(e.clientX-lbX)>50) lbGo(e.clientX<lbX?1:-1); lbX=null; });

@@ -18,7 +18,7 @@
    LAYOUT: 3 kolom di layar lebar; laci + lembar bawah di HP */
 :root{
   --bg:#F7F2EA; --panel:#FFFDF9; --soft:#F2E9DD; --soft2:#EADFD0; --line:#E6D9C8; --line2:#D9C7B2;
-  --ink:#33261F; --ink2:#5B4A40; --muted:#8C7A6C;
+  --ink:#33261F; --ink2:#5B4A40; --muted:#6B5748;
   --accent:#B9805F; --deep:#8A5639; --deep2:#6F4129; --peach:#F7E4D5; --gold:#A88B5E;
   --ok:#3E7B52; --warn:#B4651E; --bad:#B3261E;
   --ui:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -54,7 +54,7 @@ svg.i{width:18px;height:18px;flex:none}
 .login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#F3D9C3 0%,var(--bg) 60%)}
 .login-card{width:min(400px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px 28px;box-shadow:var(--shadow)}
 .brand{font-family:var(--display);font-style:italic;font-weight:500;color:var(--deep)}
-.login .brand{font-size:30px;text-align:center}
+.login .brand{font-size:30px;text-align:center;font-weight:500}
 .brand-sub{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:4px 0 26px}
 .login-card .btn{width:100%;margin-top:4px;min-height:44px}
 .login-err{color:var(--bad);font-size:13px;margin-top:10px;min-height:1em}
@@ -158,7 +158,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 
 .blk.flash{box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent)) 25%,transparent)}
 .blk.dragging{opacity:.4}
 .blk-h{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;min-height:50px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,var(--panel));color:color-mix(in srgb,var(--c) 75%,var(--ink));font-size:12.5px;font-weight:700;flex:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,var(--panel));color:color-mix(in srgb,var(--c) 55%,var(--ink));font-size:12.5px;font-weight:700;flex:none}
 .chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-style:normal;font-size:11px}
 .blk-sum{flex:1;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;cursor:pointer}
 .blk-b{padding:0 16px 16px}
@@ -289,8 +289,9 @@ body.is-dragging{cursor:grabbing;user-select:none}
 .help code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:12.5px}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px;color:var(--ink2);margin-top:6px;align-items:center}
 .dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(420px,calc(100% - 32px));background:var(--panel);border-radius:20px;padding:22px;z-index:98;opacity:0;pointer-events:none;transition:.18s;box-shadow:0 30px 80px -20px rgba(30,15,5,.5)}
-.dialog.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.dialog h4{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:8px}
+.dialog{visibility:hidden}
+.dialog.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);visibility:visible}
+.dialog .dlg-t{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:8px}
 .dialog p{color:var(--ink2);font-size:14.5px;margin-bottom:18px;line-height:1.55}
 .dialog .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;transition:.25s;z-index:99;background:var(--ink);color:#F7F2EA;font-size:13.5px;padding:10px 16px;border-radius:12px;pointer-events:none;width:max-content;max-width:min(380px,calc(100% - 32px));text-align:center;line-height:1.4}
@@ -304,9 +305,9 @@ body.is-dragging{cursor:grabbing;user-select:none}
 <body>
 
 <!-- ═══ LOGIN ═══ -->
-<section class="login" id="scrLogin" hidden>
+<main class="login" id="scrLogin" hidden>
   <form class="login-card" id="loginForm" novalidate>
-    <div class="brand">Kasih &amp; Setia</div>
+    <h1 class="brand">Kasih &amp; Setia</h1>
     <div class="brand-sub">Ruang Penulis</div>
     <div class="notice" id="noConfig" hidden><b>Supabase belum diatur.</b> Isi <code>config.js</code> dengan Project URL &amp; publishable key, lalu muat ulang. Sementara itu, editor bisa dicoba dalam mode demo (tersimpan di browser ini saja).</div>
     <div id="loginFields">
@@ -318,11 +319,11 @@ body.is-dragging{cursor:grabbing;user-select:none}
     </div>
     <button type="button" class="btn btn-soft" id="btnDemo" hidden>Coba editor (mode demo)</button>
   </form>
-</section>
+</main>
 
 <!-- ═══ APP ═══ -->
 <section id="scrApp" hidden>
-  <header class="top">
+  <header class="top" role="banner">
     <button class="ib only-m" data-act="drawer" aria-label="Daftar bagian"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
     <div class="brand">K&amp;S<small>Ruang Penulis</small></div>
     <button class="search-btn" data-act="palette" aria-label="Cari atau perintah"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Cari bab, teks, perintah…</span><kbd class="only-d">Ctrl K</kbd></button>
@@ -349,7 +350,7 @@ body.is-dragging{cursor:grabbing;user-select:none}
   </div>
 </section>
 
-<div class="savebar" id="savebar"><span>Belum disimpan</span>
+<div class="savebar" id="savebar" role="region" aria-label="Status simpan"><span>Belum disimpan</span>
   <button class="ib" data-act="undo" aria-label="Urungkan"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
   <button class="btn btn-pri btn-sm" data-act="save">Simpan sekarang</button></div>
 <div class="drop-line" id="dropLine" hidden></div>
@@ -358,7 +359,7 @@ body.is-dragging{cursor:grabbing;user-select:none}
 <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Cari">
   <div class="pal-top"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input class="pal-in" id="palIn" placeholder="Cari bab, kata dalam cerita, atau perintah…" autocomplete="off"><kbd>Esc</kbd></div>
-  <div class="pal-list" id="palList" role="listbox"></div>
+  <div class="pal-list" id="palList" role="listbox" aria-label="Hasil pencarian"></div>
   <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> pilih</span><span><kbd>Enter</kbd> buka</span></div>
 </div>
 <aside class="sheet" id="sheetHist" aria-hidden="true"><div class="grip-bar"></div><h3>Riwayat versi</h3>
@@ -374,7 +375,7 @@ body.is-dragging{cursor:grabbing;user-select:none}
     <p><b>Simpan</b> = langsung tayang. Salah langkah? Tekan <b>Urungkan</b>, atau buka <b>⋯ → Riwayat versi</b>.</p>
     <div class="keys"><kbd>Ctrl S</kbd><span>Simpan</span><kbd>Ctrl K</kbd><span>Cari bab / teks / perintah</span><kbd>Ctrl Z</kbd><span>Urungkan (di luar kotak teks)</span><kbd>Alt ↑ ↓</kbd><span>Bagian sebelum / sesudah</span></div>
   </div></aside>
-<div class="dialog" id="dialog" role="dialog" aria-modal="true"><h4 id="dlgT"></h4><p id="dlgM"></p><div class="acts" id="dlgActs"></div></div>
+<div class="dialog" id="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgM"><h2 id="dlgT" class="dlg-t"></h2><p id="dlgM"></p><div class="acts" id="dlgActs"></div></div>
 <input type="file" accept=".json,application/json" id="importFile" hidden>
 <div class="toast" id="toast" role="status"></div>
 
@@ -509,7 +510,7 @@ function renderSide(){
     ${it('home',ICON.home,'Ringkasan')}
     ${it('cover',ICON.cover,'Sampul &amp; pengantar')}
     <div class="nav-sec"><span>Isi buku</span><span style="font-weight:600;letter-spacing:0;text-transform:none">${ch.length} bagian</span></div>
-    <div id="chList">${ch.map((c,i)=>`<div class="nav-ch" role="button" tabindex="0" data-view="c:${i}" data-i="${i}" aria-current="${view==='c:'+i}"><span class="grip" data-grip="ch" aria-label="Seret untuk mengurutkan">${ICON.grip}</span><span class="badge">${bd[i]}</span><span class="t">${mdTitle(c.title||'(tanpa judul)')}</span><span class="cnt">${fmtK(chWords(c))}</span></div>`).join('')}</div>
+    <div id="chList">${ch.map((c,i)=>`<div class="nav-ch" role="button" tabindex="0" data-view="c:${i}" data-i="${i}" aria-current="${view==='c:'+i}"><span class="grip" data-grip="ch" aria-hidden="true" title="Seret untuk mengurutkan">${ICON.grip}</span><span class="badge">${bd[i]}</span><span class="t">${mdTitle(c.title||'(tanpa judul)')}</span><span class="cnt">${fmtK(chWords(c))}</span></div>`).join('')}</div>
     ${ch.length?'':`<button class="nav-add" data-act="seed" style="border-style:solid;background:var(--peach)">⤓ Muat konten bawaan</button>`}
     <button class="nav-add" data-act="add-chapter">${ICON.plus} Bab baru</button>
     <div class="nav-sec">Lainnya</div>
@@ -661,7 +662,7 @@ function blockCard(ci,bi,b){
     default: body=`<div class="hint">Jenis "${esc(b.type)}" tidak dikenal.</div>`;
   }
   return `<div class="blk${closed?' closed':''}" id="blk_${ci}_${bi}" data-ci="${ci}" data-bi="${bi}" style="--c:${T.c}">
-    <div class="blk-h"><span class="grip" data-grip="blk" aria-label="Seret untuk memindah">${ICON.grip}</span>
+    <div class="blk-h"><span class="grip" data-grip="blk" aria-hidden="true" title="Seret untuk memindah">${ICON.grip}</span>
       <button class="chip" data-act="collapse" title="${closed?'Buka':'Ciutkan'}"><i>${T.ico}</i>${esc(T.name)}</button>
       <span class="blk-sum" data-act="collapse">${closed?blkSummary(b):''}</span>
       <button class="ib" data-act="move" data-d="-1" ${bi===0?'disabled':''} aria-label="Naikkan">${ICON.up}</button>
@@ -920,9 +921,9 @@ function postPreview(){ if(!pvOn||!pvReady||!DATA) return; try{ $('#pvFrame').co
 /* ═════════ FOTO ═════════ */
 function compress(file,max=1800,q=.84){ return new Promise((res,rej)=>{
   const img=new Image(); img.onload=()=>{ const s=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas');
-    c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
     URL.revokeObjectURL(img.src); c.toBlob(b=>b?res(b):rej(new Error('Gagal memproses foto')),'image/jpeg',q); };
-  img.onerror=()=>rej(new Error('File bukan foto yang bisa dibaca')); img.src=URL.createObjectURL(file); }); }
+  img.onerror=()=>rej(new Error(/heic|heif/i.test(file.type+file.name)?'Format HEIC (iPhone) belum didukung browser ini — ubah ke JPG dulu, atau unggah dari aplikasi Foto/Galeri':'File bukan foto yang bisa dibaca')); img.src=URL.createObjectURL(file); }); }
 async function putFile(chId, blob, name, type){
   if(demo) return await new Promise(r=>{const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(blob);});
   const ext=(type.split('/')[1]||'bin').replace('quicktime','mov').replace('jpeg','jpg');
@@ -966,12 +967,16 @@ async function uploadVideo(path,file,input){
 }
 
 /* ═════════ SIMPAN / RIWAYAT ═════════ */
+function stripInline(){ let n=0; const bad=u=>/^data:/i.test(u||'');
+  for(const c of DATA.chapters) for(const b of c.blocks||[]){ if(bad(b.url)){ b.url=''; n++; } if(b.images){ const k=b.images.length; b.images=b.images.filter(i=>!bad(i.url)); n+=k-b.images.length; } }
+  return n; }
 function validate(){ const ids=new Set(); for(const c of DATA.chapters){ if(!c.id||ids.has(c.id)){ let k=1; while(ids.has('bab'+k)) k++; c.id='bab'+k; } ids.add(c.id); c.blocks=(c.blocks||[]).filter(b=>TYPES[b.type]); } }
 let saving=false;
 async function save(){
   if(!DATA || !isDirty() || saving) return; saving=true; const btn=$('#btnSave'); btn.textContent='Menyimpan…';
   try{
     validate();
+    if(!demo){ const n=stripInline(); if(n) toast(`${n} foto dari mode demo dilepas — unggah ulang setelah login`,true); }
     if(demo){ ls.set('ks_demo',DATA); }
     else{
       const {data:cur,error:e1}=await sb.from('kisah').select('updated_at').eq('id',CFG.ROW_ID).maybeSingle(); if(e1) throw e1;
@@ -984,7 +989,7 @@ async function save(){
     savedJSON=JSON.stringify(DATA); ls.del('ks_admin_draft'); refreshStatus(); renderSide(); if(view==='home') renderHome();
     toast(demo?'Tersimpan di browser ini (mode demo)':'Tersimpan — sudah tayang di situs ✓');
   }catch(err){ console.error(err); const m=String(err.message||err);
-    toast(/row-level|policy/i.test(m)?'Akun ini belum terdaftar sebagai admin (tabel admin_kisah)':/permission denied/i.test(m)?'Izin tabel belum diberikan — jalankan supabase-setup.sql terbaru':/fetch|network/i.test(m)?'Tidak ada koneksi — perubahan aman sebagai draf':'Gagal menyimpan: '+m,true);
+    toast(/jwt|expired|refresh token|not authenticated/i.test(m)?'Sesi masuk berakhir — muat ulang halaman lalu masuk lagi (perubahan aman sebagai draf)':/kisah_ukuran_wajar|check constraint/i.test(m)?'Isi terlalu besar — pastikan foto diunggah, bukan ditempel sebagai teks':/row-level|policy/i.test(m)?'Akun ini belum terdaftar sebagai admin (tabel admin_kisah)':/permission denied/i.test(m)?'Izin tabel belum diberikan — jalankan supabase-setup.sql terbaru':/fetch|network/i.test(m)?'Tidak ada koneksi — perubahan aman sebagai draf':'Gagal menyimpan: '+m,true);
   }finally{ saving=false; btn.textContent='Simpan'; }
 }
 async function showHistory(){
@@ -1048,12 +1053,26 @@ $('#lgForgot').onclick=async()=>{
   $('#lgErr').textContent=error?error.message:'Tautan atur ulang sandi sudah dikirim ke email.';
 };
 $('#btnDemo').onclick=()=>{ demo=true; startEditor(); };
+function showReset(){
+  $('#scrApp').hidden=true; $('#scrLogin').hidden=false;
+  $('#loginFields').innerHTML=`<p class="hint" style="font-size:13.5px;margin-bottom:14px">Buat kata sandi baru untuk akun Mas.</p>
+    <div class="fld"><label for="np1">Kata sandi baru</label><input type="password" id="np1" autocomplete="new-password" minlength="8"></div>
+    <div class="fld"><label for="np2">Ulangi kata sandi</label><input type="password" id="np2" autocomplete="new-password"></div>
+    <button class="btn btn-pri" type="button" id="npBtn">Simpan kata sandi</button><p class="login-err" id="npErr" role="alert"></p>`;
+  $('#npBtn').onclick=async()=>{ const a=$('#np1').value, b=$('#np2').value;
+    if(a.length<8) return $('#npErr').textContent='Minimal 8 karakter.'; if(a!==b) return $('#npErr').textContent='Kedua kata sandi tidak sama.';
+    $('#npBtn').disabled=true; const {error}=await sb.auth.updateUser({password:a}); $('#npBtn').disabled=false;
+    if(error) return $('#npErr').textContent=error.message;
+    toast('Kata sandi diperbarui'); history.replaceState(null,'',location.pathname); const {data:{session}}=await sb.auth.getSession(); user=session?.user; startEditor(); };
+  setTimeout(()=>$('#np1')?.focus(),50);
+}
 
 (async function init(){
   if(!HAS_CFG){ $('#noConfig').hidden=false; $('#loginFields').hidden=true; $('#btnDemo').hidden=false; $('#scrLogin').hidden=false; return; }
   sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);
-  sb.auth.onAuthStateChange(async ev=>{ if(ev==='PASSWORD_RECOVERY'){ const pw=prompt('Masukkan kata sandi baru (min. 8 karakter):'); if(pw){ const {error}=await sb.auth.updateUser({password:pw}); toast(error?error.message:'Kata sandi diperbarui',!!error); } } });
+  sb.auth.onAuthStateChange(async ev=>{ if(ev==='PASSWORD_RECOVERY') showReset(); });
   const {data:{session}}=await sb.auth.getSession();
+  if(/type=recovery/.test(location.hash+location.search)){ showReset(); return; }
   if(session){ user=session.user; startEditor(); } else $('#scrLogin').hidden=false;
 })();
 }
