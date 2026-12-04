@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kasih dan Setia — Sebuah Memoar Iman Keluarga</title>
 <meta name="description" content="Perjalanan dua anak yang berjuang melawan gagal ginjal stadium akhir — dan bagaimana kasih Allah yang tak berkesudahan menopang keluarga ini.">
-<meta name="theme-color" content="#F3DCC8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1E1815" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3DCC8" id="metaTheme">
 <meta property="og:title" content="Kasih dan Setia">
 <meta property="og:description" content="Iman yang menyelamatkan sejatinya bukan untuk diri sendiri, tapi juga untuk banyak orang.">
 <meta property="og:type" content="book">
@@ -17,13 +16,13 @@
 <meta name="apple-mobile-web-app-title" content="Kasih & Setia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FAF5EE; --bg-soft:#F4EADF; --card:#FFFCF8; --line:#E8DACB;
   --ink:#3D2F28; --ink-soft:#5E4D43; --muted:#8A7668;
   --accent:#C08A6B; --accent-deep:#8E5B40; --gold:#A88B5E; --peach:#F6E3D5;
-  --cover-a:#F3DCC8; --cover-b:#F8EBDD;
+  --cover-a:#F3DCC8; --cover-b:#F8EBDD; --title:#3D2F28; --glow:rgba(232,160,115,.38); --on-pri:#FFF8F1;
   --shadow:0 10px 30px -12px rgba(110,70,45,.22);
   --fs:18px; --measure:40rem;
   --serif:'Literata',Georgia,'Times New Roman',serif;
@@ -31,22 +30,24 @@
   --ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color-scheme:light;
 }
-:root[data-theme="dark"]{
-  --bg:#1E1815; --bg-soft:#262019; --card:#2A221D; --line:#3B302A;
-  --ink:#EDE3D9; --ink-soft:#CDBDB0; --muted:#A08E80;
-  --accent:#D8A285; --accent-deep:#E7B699; --gold:#C9AE7E; --peach:#352821;
-  --cover-a:#2C201A; --cover-b:#221A16;
-  --shadow:0 10px 30px -12px rgba(0,0,0,.5);
+:root[data-theme="cokelat"]{
+  --bg:#24150D; --bg-soft:#2E1B11; --card:#2F1C12; --line:#4A3222;
+  --ink:#EDE0C8; --ink-soft:#D4C1A2; --muted:#A8916F;
+  --accent:#C9A96E; --accent-deep:#E2C68E; --gold:#C9A96E; --peach:#170C06;
+  --cover-a:#1A0E07; --cover-b:#2C1810; --title:#C9A96E; --glow:rgba(201,169,110,.20); --on-pri:#1A0E07;
+  --display:'Playfair Display','Fraunces',Georgia,serif;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.55);
   color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
   :root[data-theme="auto"]{
-    --bg:#1E1815; --bg-soft:#262019; --card:#2A221D; --line:#3B302A;
-    --ink:#EDE3D9; --ink-soft:#CDBDB0; --muted:#A08E80;
-    --accent:#D8A285; --accent-deep:#E7B699; --gold:#C9AE7E; --peach:#352821;
-    --cover-a:#2C201A; --cover-b:#221A16;
-    --shadow:0 10px 30px -12px rgba(0,0,0,.5);
-    color-scheme:dark;
+  --bg:#24150D; --bg-soft:#2E1B11; --card:#2F1C12; --line:#4A3222;
+  --ink:#EDE0C8; --ink-soft:#D4C1A2; --muted:#A8916F;
+  --accent:#C9A96E; --accent-deep:#E2C68E; --gold:#C9A96E; --peach:#170C06;
+  --cover-a:#1A0E07; --cover-b:#2C1810; --title:#C9A96E; --glow:rgba(201,169,110,.20); --on-pri:#1A0E07;
+  --display:'Playfair Display','Fraunces',Georgia,serif;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.55);
+  color-scheme:dark;
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -76,20 +77,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 24px 56px;position:relative;overflow:hidden;
   background:linear-gradient(180deg,var(--cover-a) 0%,var(--cover-b) 55%,var(--bg) 100%)}
 .cover::before{content:"";position:absolute;width:min(560px,120vw);aspect-ratio:1;left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle,rgba(232,160,115,.38) 0%,rgba(232,160,115,.12) 45%,transparent 70%);pointer-events:none;animation:glow 9s ease-in-out infinite}
+  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);pointer-events:none;animation:glow 9s ease-in-out infinite}
 @keyframes glow{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.85}}
 .cover>*{position:relative}
+.cover>.cv-theme{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-family:var(--ui);font-size:13px;color:var(--ink-soft);background:color-mix(in srgb,var(--card) 55%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.cover>.cv-theme:hover{color:var(--ink)}
 .cv-cross{font-size:30px;color:var(--accent);opacity:.85;margin-bottom:18px}
 .cv-label{font-family:var(--ui);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:26px}
-.cv-title{font-family:var(--display);font-weight:600;font-size:clamp(56px,15vw,104px);line-height:.95;color:var(--ink);letter-spacing:-.01em}
+.cv-title{font-family:var(--display);font-weight:600;font-size:clamp(56px,15vw,104px);line-height:.95;color:var(--title);letter-spacing:-.01em;text-shadow:0 2px 36px color-mix(in srgb,var(--glow) 60%,transparent)}
 .cv-and{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(26px,6vw,38px);color:var(--accent);margin:6px 0 2px}
 .cv-rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto 24px}
 .cv-epigraph{font-family:var(--display);font-style:italic;font-size:clamp(18px,4.4vw,21px);line-height:1.6;color:var(--ink-soft);max-width:30rem}
 .cv-author{font-family:var(--ui);font-size:13px;letter-spacing:.12em;color:var(--muted);margin-top:14px}
 .cv-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:40px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-family:var(--ui);font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
-.btn-primary{background:var(--accent-deep);color:#FFF8F1;box-shadow:var(--shadow)}
-:root[data-theme="dark"] .btn-primary{color:#22170F}
+.btn-primary{background:var(--accent-deep);color:var(--on-pri);box-shadow:var(--shadow)}
 .btn-primary:hover{transform:translateY(-2px)}
 .btn-soft{background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);border:1px solid var(--line)}
 .btn-soft:hover{background:var(--card)}
@@ -138,7 +140,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .quote cite{display:block;margin-top:10px;font-family:var(--ui);font-style:normal;font-size:13px;color:var(--muted);letter-spacing:.05em}
 
 .scripture{margin:40px 0;padding:32px 26px;background:var(--peach);border-radius:22px;text-align:center;position:relative}
-.scripture::before{content:"✟";display:block;color:var(--accent);font-size:20px;margin-bottom:10px;opacity:.8}
 .scripture p{font-family:var(--display);font-style:italic;font-size:1.06em;line-height:1.7;color:var(--ink)}
 .scripture cite{display:block;margin-top:14px;font-family:var(--ui);font-style:normal;font-size:13px;letter-spacing:.12em;color:var(--accent-deep)}
 
@@ -262,7 +263,7 @@ footer{margin-top:96px;padding:64px 24px calc(48px + env(safe-area-inset-bottom)
   </div>
   <div class="set-row"><span>Tampilan</span>
     <div class="seg" id="themeSeg">
-      <button data-theme="light">Senja</button><button data-theme="dark">Malam</button><button data-theme="auto">Otomatis</button>
+      <button data-theme="krem">Krem</button><button data-theme="cokelat">Cokelat</button><button data-theme="auto">Otomatis</button>
     </div>
   </div>
   <div class="set-row" id="installRow" hidden><span>Pasang di layar HP</span>
@@ -350,6 +351,7 @@ function render(d){
 
   $('#app').innerHTML = `
   <section class="cover" id="cover">
+    <button class="cv-theme" id="cvTheme" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Cokelat</span></button>
     <div class="cv-cross" aria-hidden="true">✟</div>
     <div class="cv-label">${esc(m.label||'')}</div>
     <h1><span class="cv-title" style="display:block">Kasih</span><span class="cv-and" style="display:block">dan</span><span class="cv-title" style="display:block">Setia</span></h1>
@@ -385,6 +387,7 @@ function render(d){
 
   $('#sheetTocList').innerHTML = toc(false);
   afterRender();
+  applyPrefs();
 }
 
 /* ═════════ INTERAKSI SETELAH RENDER ═════════ */
@@ -447,14 +450,22 @@ $('#scrim').onclick = closeSheets;
 addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeSheets(); $('#lightbox').classList.remove('open'); } });
 
 /* kenyamanan membaca */
+function getTheme(){ let t=store.get('ks_theme','krem'); if(t==='light') t='krem'; if(t==='dark') t='cokelat'; return ['krem','cokelat','auto'].includes(t)?t:'krem'; }
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const effTheme = t => t==='auto' ? (darkMQ.matches?'cokelat':'krem') : t;
 function applyPrefs(){
-  const fs = store.get('ks_fs', 18), th = store.get('ks_theme','light');
+  const fs = store.get('ks_fs', 18), th = getTheme();
   document.documentElement.style.setProperty('--fs', fs+'px');
   document.documentElement.dataset.theme = th;
   document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.theme===th));
+  const cok = effTheme(th)==='cokelat';
+  $('#metaTheme').content = cok ? '#1A0E07' : '#F3DCC8';
+  const cv=$('#cvTheme'); if(cv){ cv.querySelector('span').textContent = cok ? 'Krem' : 'Cokelat'; cv.setAttribute('aria-label','Ganti ke tampilan '+(cok?'krem':'cokelat')); }
 }
+darkMQ.addEventListener?.('change', applyPrefs);
 $('#fsUp').onclick = ()=>{ store.set('ks_fs', Math.min(24, store.get('ks_fs',18)+1)); applyPrefs(); };
 $('#fsDown').onclick = ()=>{ store.set('ks_fs', Math.max(15, store.get('ks_fs',18)-1)); applyPrefs(); };
+document.addEventListener('click', e=>{ if(e.target.closest('#cvTheme')){ store.set('ks_theme', effTheme(getTheme())==='cokelat'?'krem':'cokelat'); applyPrefs(); } });
 $('#themeSeg').onclick = e=>{ const b=e.target.closest('button'); if(b){ store.set('ks_theme', b.dataset.theme); applyPrefs(); } };
 applyPrefs();
 

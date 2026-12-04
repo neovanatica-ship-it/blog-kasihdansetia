@@ -1,5 +1,5 @@
 /* Service worker Kasih & Setia — supaya bisa dibaca offline */
-const VERSION = 'ks-v2';
+const VERSION = 'ks-v3';
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
