@@ -471,6 +471,7 @@ function renderSide(){
     ${it('cover',ICON.cover,'Sampul &amp; pengantar')}
     <div class="nav-sec"><span>Isi buku</span><span style="font-weight:600;letter-spacing:0;text-transform:none">${ch.length} bagian</span></div>
     <div id="chList">${ch.map((c,i)=>`<div class="nav-ch" role="button" tabindex="0" data-view="c:${i}" data-i="${i}" aria-current="${view==='c:'+i}"><span class="grip" data-grip="ch" aria-label="Seret untuk mengurutkan">${ICON.grip}</span><span class="badge">${bd[i]}</span><span class="t">${mdTitle(c.title||'(tanpa judul)')}</span><span class="cnt">${fmtK(chWords(c))}</span></div>`).join('')}</div>
+    ${ch.length?'':`<button class="nav-add" data-act="seed" style="border-style:solid;background:var(--peach)">⤓ Muat konten bawaan</button>`}
     <button class="nav-add" data-act="add-chapter">${ICON.plus} Bab baru</button>
     <div class="nav-sec">Lainnya</div>
     ${it('footer',ICON.foot,'Ayat di footer')}`;
@@ -515,7 +516,11 @@ function renderHome(){
   const photos=all.filter(b=>b.type==='photo'&&b.url).length, vids=all.filter(b=>b.type==='video'&&b.url).length;
   const max=Math.max(1,...ch.map(chWords)), bd=badges(), iss=issues();
   const hi=new Date().getHours(), greet=hi<11?'Selamat pagi':hi<15?'Selamat siang':hi<18?'Selamat sore':'Selamat malam';
+  const seedCard = ch.length ? '' : `<div class="card" style="border-color:var(--accent);background:var(--peach)"><div class="card-t">Isi buku belum ada di database</div>
+    <div class="help"><p>Muat isi buku yang sudah ada (Pengantar, Bab I–X, Penutup), periksa sebentar, lalu tekan <b>Simpan</b>. Setelah itu daftar isi muncul di sini dan di situs.</p></div>
+    <button class="btn btn-pri" data-act="seed">Muat konten bawaan</button></div>`;
   $('#main').innerHTML=`
+  ${seedCard}
   <div class="crumb">${greet}${user?.email?', '+esc(user.email.split('@')[0]):''}</div>
   <div class="p-head"><h1>Ringkasan buku</h1><div class="p-acts"><a class="btn btn-soft btn-sm" href="./" target="_blank" rel="noopener">Buka situs ↗</a></div></div>
   <div class="stats">
@@ -788,6 +793,7 @@ function palRender(){
     {g:'Perintah',k:'+',t:'Tambah bab baru',run:()=>$('[data-act="add-chapter"]').click()},
     {g:'Perintah',k:'↺',t:'Riwayat versi',run:showHistory},
     {g:'Perintah',k:'↗',t:'Buka situs',run:()=>window.open('./','_blank','noopener')},
+    {g:'Perintah',k:'⤓',t:'Muat konten bawaan',run:importSeed},
     {g:'Perintah',k:'⇣',t:'Unduh cadangan',run:()=>$('[data-act="export"]')?.click()},
   ];
   const nav=[{g:'Bagian',k:'◎',t:'Ringkasan',run:()=>go('home')},{g:'Bagian',k:'❦',t:'Sampul & pengantar',run:()=>go('cover')},
@@ -911,7 +917,7 @@ async function importJSON(file){
 
 /* ═════════ MEMUAT ═════════ */
 async function fetchSeed(){ const r=await fetch('content.json',{cache:'no-store'}); if(!r.ok) throw new Error('content.json tidak ditemukan'); return r.json(); }
-async function importSeed(){ try{ DATA=await fetchSeed(); DATA.chapters||=[]; changed(true); go('home'); toast('Konten bawaan dimuat — tekan Simpan untuk menaruhnya di database'); }catch(err){ toast(err.message,true); } }
+async function importSeed(){ try{ if(DATA?.chapters?.length && !(await ask('Ganti dengan konten bawaan?','Isi editor sekarang akan diganti dengan isi bawaan. Bisa dibatalkan dengan Urungkan.',[{label:'Batal',value:0},{label:'Ganti',value:1,cls:'btn-pri'}]))) return; DATA=await fetchSeed(); DATA.chapters||=[]; changed(true); go('home'); toast('Konten bawaan dimuat — tekan Simpan untuk menaruhnya di database'); }catch(err){ toast(err.message,true); } }
 function shell(){ $('#scrLogin').hidden=true; $('#scrApp').hidden=false; }
 async function startEditor(){
   shell(); $('#main').innerHTML='<div class="empty"><p>Memuat konten…</p></div>';
@@ -919,8 +925,7 @@ async function startEditor(){
     if(demo){ DATA=ls.get('ks_demo',null)||await fetchSeed(); serverAt=null; }
     else{
       const {data,error}=await sb.from('kisah').select('data,updated_at').eq('id',CFG.ROW_ID).maybeSingle(); if(error) throw error;
-      if(!data){ DATA={meta:{},intro:{},chapters:[],closing:{}}; savedJSON=JSON.stringify(DATA); serverAt=null; snap(); renderSide(); refreshStatus();
-        $('#main').innerHTML=`<div class="card empty"><h1 style="font-family:var(--display);font-size:24px">Database masih kosong</h1><p>Muat isi buku yang sudah ada (Pengantar, Bab I–X, Penutup), periksa, lalu tekan Simpan.</p><button class="btn btn-pri" data-act="seed">Muat konten bawaan</button></div>`; return; }
+      if(!data){ DATA={meta:{},intro:{},chapters:[],closing:{}}; serverAt=null; savedJSON=JSON.stringify(DATA); snap(); go('home'); refreshStatus(); return; }
       DATA=data.data; serverAt=data.updated_at;
     }
     DATA.chapters||=[]; savedJSON=JSON.stringify(DATA);

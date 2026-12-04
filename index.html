@@ -504,7 +504,7 @@ async function boot(){
   }
   const cached = store.get('ks_content', null);
   const hash = location.hash;
-  render(cached?.data || seed);
+  render((cached?.data?.chapters||[]).length ? cached.data : seed);
   if(hash){ const t = document.getElementById(hash.slice(1)); if(t) t.scrollIntoView(); }
 
   if(!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY) return;
@@ -513,6 +513,7 @@ async function boot(){
       {headers: CONFIG.SUPABASE_ANON_KEY.startsWith('eyJ') ? {apikey:CONFIG.SUPABASE_ANON_KEY, Authorization:`Bearer ${CONFIG.SUPABASE_ANON_KEY}`} : {apikey:CONFIG.SUPABASE_ANON_KEY}});
     if(!r.ok) throw new Error(r.status);
     const [row] = await r.json();
+    if(row && !(row.data?.chapters||[]).length){ store.set('ks_content', null); return; }
     if(row && row.updated_at !== cached?.updated_at){
       store.set('ks_content', row);
       const y = scrollY; render(row.data); scrollTo(0,y);
