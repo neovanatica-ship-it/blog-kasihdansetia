@@ -563,7 +563,7 @@ async function startEditor(){
       if(keep){ DATA=dr.data; renderTabs(); renderPanel(); setDirty(true); return; } ls.del('ks_admin_draft');
     }
     renderTabs(); renderPanel(); setDirty(false);
-  }catch(err){ console.error(err); $('#panel').innerHTML=`<div class="card empty"><p>Gagal memuat konten: ${esc(err.message||err)}</p><button class="btn btn-soft" onclick="location.reload()">Coba lagi</button></div>`; }
+  }catch(err){ console.error(err); const em=String(err.message||err); $('#statusTxt').textContent='Tidak tersambung'; $('#status').classList.add('dirty'); $('#panel').innerHTML=`<div class="card empty"><p>Gagal memuat konten: ${esc(em)}</p>${/permission denied/i.test(em)?'<p class="hint">Izin tabel belum diberikan. Jalankan ulang <b>supabase-setup.sql</b> versi terbaru di SQL Editor Supabase.</p>':''}<button class="btn btn-soft" onclick="location.reload()">Coba lagi</button></div>`; }
 }
 
 /* ─── login ─── */
