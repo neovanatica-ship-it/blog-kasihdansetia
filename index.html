@@ -217,6 +217,7 @@ footer{margin-top:96px;padding:64px 24px calc(48px + env(safe-area-inset-bottom)
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:95;background:var(--ink);color:var(--bg);font-family:var(--ui);font-size:14px;padding:10px 18px;border-radius:99px;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+.pv-flash{outline:3px solid var(--accent);outline-offset:8px;border-radius:14px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
@@ -278,13 +279,14 @@ footer{margin-top:96px;padding:64px 24px calc(48px + env(safe-area-inset-bottom)
 <script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
+const PREVIEW = window.name==='ks-preview' || /[?&]preview=1/.test(location.search);
 const CONFIG = Object.assign({SUPABASE_URL:'',SUPABASE_ANON_KEY:'',ROW_ID:'utama'}, window.KS_CONFIG||{});
 
 /* ═════════ UTIL ═════════ */
 const $ = (s, r=document) => r.querySelector(s);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  set(k, v){ if(PREVIEW && k!=='ks_theme' && k!=='ks_fs') return; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const md = s => esc(s)
@@ -340,7 +342,7 @@ function render(d){
 
   const chapters = ch.map((c,i)=>{
     let seenP = false;
-    const body = (c.blocks||[]).map((b,bi)=>{ const first = b.type==='p' && !seenP; if(b.type==='p') seenP=true; return renderBlock(b,i,bi,first); }).join('\n');
+    const body = (c.blocks||[]).map((b,bi)=>{ const first = b.type==='p' && !seenP; if(b.type==='p') seenP=true; return renderBlock(b,i,bi,first).replace(/^\s*<(\w+)/, `<$1 data-bi="${bi}"`); }).join('\n');
     const nx = ch[i+1];
     return `<article class="chapter wrap" id="${esc(c.id)}" data-title="${esc((c.number||'')+' · '+String(c.title||'').replace(/\*/g,''))}">
       <header class="ch-head reveal"><div class="ch-num">${esc(c.number)}</div><h2 class="ch-title">${md(c.title)}</h2>${c.tagline?`<p class="ch-tag">${md(c.tagline)}</p>`:''}<div class="ch-orn" aria-hidden="true">✦</div></header>
@@ -480,6 +482,26 @@ function syncInstall(){
 async function boot(){
   let seed = {};
   try{ seed = JSON.parse($('#seed').textContent); }catch(e){}
+  if(PREVIEW){
+    document.documentElement.classList.add('is-preview');
+    render(seed);
+    const focusEl = f => {
+      if(!f) return; const [kind,cid,bi]=f.split(':');
+      const ch=document.getElementById(cid); if(!ch) return;
+      const el = kind==='b' ? (ch.querySelector(`[data-bi="${bi}"]`)||ch) : ch;
+      el.scrollIntoView({block: kind==='b'?'center':'start', behavior:'instant'});
+      if(kind==='b'){ el.classList.add('pv-flash'); setTimeout(()=>el.classList.remove('pv-flash'),1200); }
+    };
+    addEventListener('message', e=>{
+      if(e.origin!==location.origin || e.data?.type!=='ks-preview') return;
+      if(e.data.data){ const y=scrollY; render(e.data.data); document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in')); scrollTo(0,y); }
+      if(e.data.theme){ document.documentElement.dataset.theme=e.data.theme; }
+      focusEl(e.data.focus);
+    });
+    document.querySelectorAll('.reveal').forEach(x=>x.classList.add('in'));
+    try{ parent.postMessage({type:'ks-preview-ready'}, location.origin); }catch(e){}
+    return;
+  }
   const cached = store.get('ks_content', null);
   const hash = location.hash;
   render(cached?.data || seed);
@@ -500,7 +522,7 @@ async function boot(){
 boot();
 
 /* service worker: hanya aktif di domain sendiri */
-if('serviceWorker' in navigator && /kasihdansetia|github\.io|localhost|127\.0\.0\.1/.test(location.hostname)){
+if('serviceWorker' in navigator && !PREVIEW && /kasihdansetia|github\.io|localhost|127\.0\.0\.1/.test(location.hostname)){
   addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
