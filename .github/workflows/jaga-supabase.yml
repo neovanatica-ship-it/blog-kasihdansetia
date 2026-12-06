@@ -1,0 +1,29 @@
+name: Jaga Supabase tetap aktif
+
+on:
+  schedule:
+    - cron: "23 2 * * 1,4"   # Senin & Kamis, 09.23 WIB
+  workflow_dispatch:          # tombol "Run workflow" untuk uji manual
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  sapa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sapa database Supabase
+        run: |
+          KODE=$(curl -s -o hasil.txt -w "%{http_code}" \
+            "https://gkbtduubdimamlibcwlg.supabase.co/rest/v1/kisah?id=eq.utama&select=id" \
+            -H "apikey: sb_publishable_IBcbBMs-2FHiEMDt4bopsA_dTsNyJWc")
+          echo "Kode jawaban: $KODE"
+          cat hasil.txt; echo
+          [ "$KODE" = "200" ] || { echo "Supabase tidak menjawab dengan benar"; exit 1; }
+
+      - name: Jaga jadwal ini tetap hidup
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/jaga-supabase.yml/enable"
